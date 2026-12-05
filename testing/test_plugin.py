@@ -334,7 +334,7 @@ def test_envvar_auto_num_workers_warn(
     monkeypatch.setenv("PYTEST_XDIST_AUTO_NUM_WORKERS", "fourscore")
 
     config = pytester.parseconfigure("-nauto")
-    with pytest.warns(UserWarning):
+    with pytest.warns(UserWarning, match="'fourscore'"):
         check_options(config)
     assert config.getoption("numprocesses") == 3
 
@@ -348,7 +348,7 @@ def test_python_x_option_auto_num_workers_warn(
     monkeypatch.setitem(getattr(sys, "_xoptions", {}), "cpu_count", "fourscore")
 
     config = pytester.parseconfigure("-nauto")
-    with pytest.warns(UserWarning):
+    with pytest.warns(UserWarning, match="'fourscore'"):
         check_options(config)
     assert config.getoption("numprocesses") == 3
 
@@ -363,7 +363,7 @@ def test_python_envvar_auto_num_workers_warn(
     monkeypatch.setenv("PYTHON_CPU_COUNT", "fourscore")
 
     config = pytester.parseconfigure("-nauto")
-    with pytest.warns(UserWarning):
+    with pytest.warns(UserWarning, match="'fourscore'"):
         check_options(config)
     assert config.getoption("numprocesses") == 3
 
